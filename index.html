@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather Dashboard — Horizontal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Centered header -->
+    <div class="header">
+      <div class="search">
+        <input id="cityInput" placeholder="Enter city name…"/>
+        <button class="btn" onclick="searchWeather()">Search</button>
+        <button class="btn" title="Use my location" onclick="getCurrentLocation()">📍</button>
+      </div>
+    </div>
+
+    <!-- LEFT -->
+    <section class="left">
+      <div id="loading" class="loading" style="display:none;">Getting weather data…</div>
+      <div id="error" class="error" style="display:none;"></div>
+
+      <div id="hero" class="hero">
+        <div id="cityName" class="city">—</div>
+        <div id="weatherIcon" class="icon">🌤️</div>
+        <div id="temperature" class="temp">—</div>
+        <div id="description" class="desc">—</div>
+      </div>
+    </section>
+
+    <!-- RIGHT -->
+    <section class="right">
+      <div class="grid">
+        <div class="card"><div class="label">Feels Like</div><div id="feelsLike" class="value">—</div></div>
+        <div class="card"><div class="label">Humidity</div><div id="humidity"  class="value">—</div></div>
+        <div class="card"><div class="label">Wind Speed</div><div id="windSpeed" class="value">—</div></div>
+        <div class="card"><div class="label">Pressure</div><div id="pressure"  class="value">—</div></div>
+
+        <div class="card">
+          <div class="label">Rain Chance (12h)</div>
+          <div id="rainChance" class="value">—</div>
+          <div id="precip" class="sub">—</div>
+        </div>
+        <div class="card"><div class="label">Sunrise</div><div id="sunrise" class="value">—</div></div>
+        <div class="card"><div class="label">Sunset</div><div id="sunset" class="value">—</div></div>
+        <div class="card">
+          <div class="label">Air Quality</div>
+          <div id="airQuality" class="value">—</div>
+          <div id="airSub" class="sub">—</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

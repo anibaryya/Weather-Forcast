@@ -1,0 +1,94 @@
+:root{
+  --glass: rgba(255,255,255,.12);
+  --glass-2: rgba(255,255,255,.18);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* Full-screen, no scrollbars */
+html, body { height: 100%; }
+body{
+  min-height:100dvh;
+  overflow:hidden;                         /* no page scrollbars */
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color:#fff; padding:20px;
+}
+
+/* App = header row + two columns */
+.app{
+  width:min(1200px,96vw);
+  height:min(680px,calc(100dvh - 40px));   /* keep everything in view */
+  border-radius:22px; border:1px solid rgba(255,255,255,.25);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.05));
+  backdrop-filter:blur(12px);
+  box-shadow:0 8px 36px rgba(0,0,0,.18);
+  display:grid;
+  grid-template-rows:auto 1fr;             /* header + content */
+  grid-template-columns:1.05fr .95fr;      /* left | right */
+  gap:20px; padding:22px;
+  overflow:hidden;
+}
+
+/* Header with centered search */
+.header{
+  grid-column:1 / -1;                      /* span both columns */
+  display:flex; justify-content:center; align-items:center;
+}
+.search{
+  width:min(720px,92%);
+  display:flex; gap:10px; align-items:center;
+  background:var(--glass);
+  padding:10px; border-radius:16px;
+  border:1px solid rgba(255,255,255,.2);
+}
+.search input{
+  flex:1; min-width:0; padding:12px 16px; border:0; outline:0; border-radius:12px;
+  color:#fff; background:rgba(255,255,255,.15);
+}
+.search input::placeholder{ color:rgba(255,255,255,.8) }
+.btn{ border:0; border-radius:12px; padding:12px 16px; cursor:pointer;
+      background:var(--glass-2); color:#fff }
+.btn:hover{ background:rgba(255,255,255,.28) }
+
+/* Content columns */
+.left, .right{ min-width:0; }
+.left{ display:block; }
+.hero{
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  height:100%; padding: clamp(8px,2vh,20px);
+}
+
+/* Big weather block */
+.city{ font-weight:300; font-size:clamp(16px,2.6vh,24px); opacity:.95; margin-top:6px }
+.icon{ font-size:clamp(48px,11vh,88px); filter:drop-shadow(2px 2px 4px rgba(0,0,0,.35)); margin:clamp(8px,2vh,14px) 0 }
+.temp{ font-weight:200; letter-spacing:1px; text-shadow:2px 2px 6px rgba(0,0,0,.28);
+       font-size:clamp(42px,12.5vh,92px); }
+.desc{ margin-top:clamp(8px,1.8vh,14px); font-size:clamp(13px,2.2vh,18px);
+       text-transform:capitalize; opacity:.95 }
+
+/* Metrics grid (right column) */
+.right{ display:grid; align-content:start; }  /* aligns with left top */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));  /* 2 columns x 4 rows */
+  gap:14px;
+}
+.card{
+  background:var(--glass); border:1px solid rgba(255,255,255,.22);
+  border-radius:16px; padding:clamp(10px,1.8vh,16px);
+  text-align:center; backdrop-filter:blur(8px);
+}
+.label{ font-size:clamp(11px,1.6vh,13px); opacity:.85; margin-bottom:6px }
+.value{ font-weight:700; font-size:clamp(15px,2.8vh,22px) }
+.sub  { margin-top:6px; font-size:clamp(10px,1.5vh,12px); opacity:.85 }
+
+/* Loading / error text */
+.loading,.error{ text-align:center; }
+.loading{ font-size:clamp(14px,2.2vh,18px) }
+.error{ color:#ffd1d1; font-size:clamp(13px,2vh,16px) }
+
+/* Small screens / short viewports */
+@media (max-height:620px){ .app{ padding:18px; gap:16px } .grid{ gap:10px } }
+@media (max-width:880px){ .app{ grid-template-columns:1fr 1fr } }
